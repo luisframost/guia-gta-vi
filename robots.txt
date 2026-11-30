@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luisframost.github.io/guia-gta-vi/sitemap.xml

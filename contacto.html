@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contacta con el equipo de Guía Leonida para sugerir correcciones, compartir fuentes o hacer consultas sobre las guías de GTA VI.">
+  <meta name="theme-color" content="#101116">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contacto — Guía Leonida">
+  <meta property="og:description" content="Envía una corrección o sugerencia al equipo de Guía Leonida.">
+  <meta property="og:url" content="https://luisframost.github.io/guia-gta-vi/contacto.html">
+  <link rel="canonical" href="https://luisframost.github.io/guia-gta-vi/contacto.html">
+  <link rel="stylesheet" href="styles.css">
+  <title>Contacto | Guía Leonida</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">GL</span><span>GUÍA <b>LEONIDA</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Abrir menú</span><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="trucos-y-secretos.html">Trucos y secretos</a><a href="misiones-secundarias.html">Actividades</a><a href="faq.html">Preguntas frecuentes</a></nav></div></header>
+  <main id="contenido"><header class="page-hero"><p class="eyebrow">HABLEMOS</p><h1>Contacto <span>y comunidad.</span></h1><p>¿Encontraste un dato que corregir o tienes una sugerencia? Cuéntanos con el mayor contexto posible.</p></header>
+    <section class="content-section contact-layout">
+      <div class="contact-intro"><h2>Ayúdanos a mejorar la guía</h2><p>Para verificar una corrección, incluye el enlace de la página, la plataforma y versión cuando sea relevante, y una fuente pública fiable. No envíes contraseñas ni información sensible.</p><p>Los mensajes se procesarán mediante Formspree una vez que el propietario configure su endpoint. Consulta la <a href="privacidad.html">política de privacidad</a>.</p></div>
+      <form class="contact-form" data-contact-form action="https://formspree.io/f/REEMPLAZA_CON_TU_ID" method="POST">
+        <label for="contact-name">Nombre</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <label for="contact-email">Correo electrónico</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="contact-topic">Asunto</label><select id="contact-topic" name="topic" required><option value="">Selecciona un tema</option><option>Corrección de una guía</option><option>Sugerencia de contenido</option><option>Consulta general</option></select>
+        <label for="contact-message">Mensaje</label><textarea id="contact-message" name="message" rows="6" maxlength="3000" required></textarea>
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button button-primary" type="submit">Enviar mensaje</button>
+        <p class="form-status" role="status" aria-live="polite">El envío requiere que el propietario configure un endpoint de Formspree válido.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-mark">GL</span><span>GUÍA <b>LEONIDA</b></span></a><p>Guía independiente creada por fans. No afiliada a Rockstar Games.</p><nav class="footer-nav" aria-label="Enlaces legales"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="contacto.html" aria-current="page">Contacto</a></nav><small>© 2026 Guía Leonida. GTA VI y sus marcas pertenecen a sus titulares.</small></div></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
