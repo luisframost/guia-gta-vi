@@ -201,3 +201,23 @@ th { color: var(--cyan); font-family: var(--font-display); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+/* Corrección de ancho completo tras ocultar barras laterales */
+.guide-layout,
+.content-layout,
+.guide-grid,
+.main-grid,
+section > div[class*="grid"],
+section > div[class*="layout"] {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  max-width: 960px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.guide-article,
+.article-content,
+main article {
+  max-width: 100% !important;
+  width: 100% !important;
+}
