@@ -3,7 +3,7 @@
 
   const searchPages = [
     { title: "Inicio: guías y novedades", description: "Guía independiente en español sobre Grand Theft Auto VI y Leonida.", url: "index.html", keywords: "inicio guias gta vi gta 6 leonida" },
-    { title: "Trucos oficiales y secretos", description: "Cómo comprobar códigos, consejos de exploración, ajustes y easter eggs.", url: "trucos-y-secretos.html", keywords: "trucos secretos codigos oficiales easter eggs mecanicas rendimiento optimizacion" },
+    { title: "Trucos y secretos de GTA VI", description: "Guía de códigos, desbloqueos, secuencias de cruceta, vehículos, armas, clima y filtros visuales.", url: "trucos-y-secretos.html", keywords: "trucos secretos códigos codigos dinero concentración concentracion blindaje armadura búsqueda busqueda calor borrachera armas munición municion explosivas combate lanzacohetes paracaídas paracaidas caída caida alcohol granadas molotov carreras nitro vehículos vehiculos maibatsu boomazoom pumper mtl bomberos excavadora hvy bulldozer rhino tanque lazar p-996 lazer caza airboat hidrodeslizador banshee bravado emerus progen thrax truffade sparrow nagasaki speeder lancha 700 sanchez flamenco clima meteorológico meteorologico hora relojes filtros cataclismo muñecas gloria vhs crt neon girlypop teléfono telefono cruceta arriba abajo derecha izquierda ps5 xbox jason lucia wa ink gellhorn thrillbilly boone vamos martha ridgeway" },
     { title: "Actividades secundarias y coleccionables", description: "Organiza eventos, encuentros y coleccionables con una ruta paso a paso.", url: "misiones-secundarias.html", keywords: "misiones secundarias actividades eventos aleatorios coleccionables recompensas leonida" },
     { title: "Preguntas frecuentes sobre GTA VI", description: "Información sobre plataformas, historia, mecánicas y datos confirmados.", url: "faq.html", keywords: "faq preguntas frecuentes plataformas ps5 xbox historia requisitos pc" },
     { title: "Política de privacidad", description: "Información sobre cookies, publicidad de terceros, Google AdSense y DART.", url: "privacidad.html", keywords: "privacidad cookies anuncios publicidad google adsense dart datos" },
@@ -25,6 +25,49 @@
         nav.classList.remove("is-open");
       }
     });
+  }
+
+  const cheatSearch = document.querySelector("#cheat-search");
+  const cheatCategory = document.querySelector("#cheat-category");
+  const cheatCount = document.querySelector("#cheat-count");
+  const cheatRows = [...document.querySelectorAll("[data-cheat-row]")];
+  if (cheatSearch instanceof HTMLInputElement && cheatCategory instanceof HTMLSelectElement && cheatCount && cheatRows.length) {
+    const normalizeText = (value) => value
+      .toLocaleLowerCase("es")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    const categoryNames = {
+      player: "Jugador",
+      weapons: "Armas",
+      vehicles: "Vehículos",
+      environment: "Entorno",
+      filters: "Filtros"
+    };
+    const renderCheats = () => {
+      const terms = normalizeText(cheatSearch.value.trim()).split(/\s+/).filter(Boolean);
+      const category = cheatCategory.value;
+      let visibleCount = 0;
+      for (const row of cheatRows) {
+        const content = normalizeText(`${row.textContent} ${row.dataset.search || ""}`);
+        const matches = (!category || row.dataset.cheatCategory === category)
+          && terms.every((term) => content.includes(term));
+        row.hidden = !matches;
+        if (matches) visibleCount += 1;
+      }
+      for (const section of document.querySelectorAll(".cheat-category")) {
+        section.hidden = !section.querySelector("[data-cheat-row]:not([hidden])");
+      }
+      const total = cheatRows.length;
+      if (visibleCount === 0) {
+        cheatCount.textContent = "No hay fichas que coincidan. Las 17 fichas anunciadas que no se detallaron tampoco aparecen en esta tabla.";
+        return;
+      }
+      const selectedCategory = category ? ` en ${categoryNames[category]}` : "";
+      cheatCount.textContent = `Mostrando ${visibleCount} de ${total} fichas detalladas${selectedCategory}; faltan 17 de las 61 anunciadas.`;
+    };
+    cheatSearch.addEventListener("input", renderCheats);
+    cheatCategory.addEventListener("change", renderCheats);
+    renderCheats();
   }
 
   const searchForm = document.querySelector(".search-form");

@@ -134,6 +134,13 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.13; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--cyan); font-family: var(--font-display); }
+.cheat-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .35fr); gap: .75rem 1rem; margin: 1.5rem 0; }
+.cheat-filters label { display: grid; gap: .35rem; font-weight: 600; }
+.cheat-filters input, .cheat-filters select { width: 100%; padding: .7rem .8rem; border: 1px solid #41424c; border-radius: 5px; background: #121319; color: var(--text); }
+.cheat-filters input:focus, .cheat-filters select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.cheat-filters .search-status { grid-column: 1 / -1; margin: 0; }
+.cheat-category { margin: 2rem 0; }
+.cheat-category h3 { margin-bottom: .7rem; }
 .faq-section { max-width: 900px; }
 .faq-item { margin-bottom: .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .faq-item summary { position: relative; padding: 1.15rem 3rem 1.15rem 1.2rem; color: var(--text); font: 600 1.05rem var(--font-display); cursor: pointer; list-style: none; }
@@ -189,6 +196,8 @@ th { color: var(--cyan); font-family: var(--font-display); }
   .search-form { flex-wrap: wrap; }
   .search-form input { width: calc(100% - 3.5rem); }
   .search-form .button { width: 100%; }
+  .cheat-filters { grid-template-columns: 1fr; }
+  .cheat-filters .search-status { grid-column: auto; }
   .page-hero { padding-top: 3.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
